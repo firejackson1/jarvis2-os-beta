@@ -1,0 +1,21 @@
+name: Publish Beta 3 incremental
+on:
+  push:
+    branches: [main]
+    paths: [release-inputs/beta3.zip.b64]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          file=jarvis2-03-12-2026-vanilla-jarvis2.148a63dfe989.ota15.zip
+          base64 -d release-inputs/beta3.zip.b64 > "$file"
+          echo "f4c0597316ce28a450ee653858f8f9414594087ccf9dfecf8cb5fe96c95ac1f4  $file" | sha256sum -c -
+          gh release create v1.0.0-beta.3 "$file" --target "$GITHUB_SHA" --prerelease --title 'Jarvis2 OS 1.0.0 Beta 3' --notes 'Incremental OTA for vanilla Beta 2 (OTA14) only. Tested offline against all 16 target partition images. On-device GitHub installation test pending.'
