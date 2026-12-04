@@ -1,1 +1,13 @@
-{"response":[]}
+{
+  "response": [
+    {
+      "datetime": 1796344500,
+      "filename": "jarvis2-03-12-2026-vanilla-jarvis2.148a63dfe989.ota15.zip",
+      "id": "f4c0597316ce28a450ee653858f8f9414594087ccf9dfecf8cb5fe96c95ac1f4",
+      "romtype": "UNOFFICIAL",
+      "size": 51303,
+      "url": "https://github.com/firejackson1/jarvis2-os-beta/releases/download/v1.0.0-beta.3/jarvis2-03-12-2026-vanilla-jarvis2.148a63dfe989.ota15.zip",
+      "version": "21.0"
+    }
+  ]
+}
