@@ -1,0 +1,22 @@
+name: Publish Beta 4 incremental
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [release-inputs/beta4.zip]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          file=jarvis2-03-12-2026-vanilla-jarvis2.148a63dfe989.ota16.zip
+          cp release-inputs/beta4.zip "$file"
+          echo "8d19f85b17d8f96000e568927982a2ac50bcdca7459cbd0e13487e134493ae58  $file" | sha256sum -c -
+          gh release create v1.0.0-beta.4 "$file" --target "$GITHUB_SHA" --prerelease --title 'Jarvis2 OS 1.0.0 Beta 4' --notes 'Vanilla Beta 3 (OTA15) to Beta 4 (OTA16) only. Includes the Updater release label fix. All 16 partition images verified by offline replay.'
