@@ -7,7 +7,9 @@
       "romtype": "UNOFFICIAL",
       "size": 364534,
       "url": "https://github.com/firejackson1/jarvis2-os-beta/releases/download/v1.0.0-beta.4/jarvis2-03-12-2026-vanilla-jarvis2.148a63dfe989.ota16.zip",
-      "version": "21.0"
+      "version": "21.0",
+      "pre-build-incremental": "jarvis2.148a63dfe989.ota15",
+      "pre-build": "onn/lineage_jarvis2/jarvis2:14/AP2A.240905.003/jarvis2.148a63dfe989.ota15:user/release-keys"
     }
   ]
 }
