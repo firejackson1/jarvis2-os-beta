@@ -1,0 +1,22 @@
+name: Publish Beta 5 incremental
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [release-inputs/beta5.zip]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          file=jarvis2-03-12-2026-vanilla-jarvis2.148a63dfe989.ota17.zip
+          cp release-inputs/beta5.zip "$file"
+          echo "2a8c39a2dc0b6e1ff604f6965fdbf3874206d1589d892f1087a9a651264d983f  $file" | sha256sum -c -
+          gh release create v1.0.0-beta.5 "$file" --target "$GITHUB_SHA" --prerelease --title 'Jarvis2 OS 1.0.0 Beta 5' --notes 'Vanilla Beta 4 (OTA16) to Beta 5 (OTA17) only. Includes the incremental update eligibility check. All 16 partition images verified by offline replay.'
