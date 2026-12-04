@@ -1,8 +1,9 @@
 name: Publish Beta 3 incremental
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-    paths: [release-inputs/beta3.zip.b64]
+    paths: [release-inputs/beta3.zip.b64, .github/workflows/beta3-release.yml]
 permissions:
   contents: write
 jobs:
