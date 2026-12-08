@@ -2,11 +2,11 @@
   "response": [
     {
       "datetime": 1796694177,
-      "filename": "jarvis2-os-1.1.0-beta.1-full-ota19.zip",
+      "filename": "jarvis2-07-12-2026-vanilla-jarvis2.25701704941d.ota19.zip",
       "id": "064764a724a229025cc0f693028661d6e60e4ce0b8e375be46c4deb25f4e7233",
       "romtype": "UNOFFICIAL",
       "size": 631214481,
-      "url": "https://github.com/firejackson1/jarvis2-os/releases/download/v1.1.0-beta.1/jarvis2-os-1.1.0-beta.1-full-ota19.zip",
+      "url": "https://github.com/firejackson1/jarvis2-os-beta/releases/download/v1.1.0-beta.1/jarvis2-07-12-2026-vanilla-jarvis2.25701704941d.ota19.zip",
       "version": "21.0",
       "pre-build-incremental": "jarvis2.228f3b2cd464.ota18",
       "pre-build": "onn/lineage_jarvis2/jarvis2:14/AP2A.240905.003/jarvis2.228f3b2cd464.ota18:user/release-keys"
